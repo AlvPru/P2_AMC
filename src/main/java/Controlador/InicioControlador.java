@@ -112,6 +112,7 @@ public class InicioControlador implements Initializable {
     /**
      * Cierra la aplicación completamente.
      * Este método está asociado a un botón "Atrás" o "Salir" en la interfaz.
+     * @throws java.io.IOException
      */
     @FXML
     public void atras() throws IOException {
