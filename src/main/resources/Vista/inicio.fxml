@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Importaciones necesarias de JavaFX -->
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!--
+Diseño principal: VBox
+ - Alinea sus elementos verticalmente (uno debajo del otro)
+ - Se utiliza aquí para centrar el título y los botones principales
+-->
+<VBox
+    alignment="CENTER"
+    prefHeight="400.0" prefWidth="600.0"
+    spacing="50.0"
+    style="-fx-background-color: #fff;"
+    xmlns="http://javafx.com/javafx/21.0.4"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Controlador.InicioControlador">
+
+   <children>
+      <!-- ==================== TÍTULO PRINCIPAL ==================== -->
+      <Label text="Encontrar Puntos Más Cercanos">
+         <!-- Fuente más grande para destacar el título -->
+         <font>
+            <Font size="32.0" />
+         </font>
+      </Label>
+
+      <!-- ==================== BOTONES PRINCIPALES ==================== -->
+      <!--
+      Los botones están dentro de un HBox para que se muestren en línea (horizontalmente).
+      -->
+      <HBox alignment="CENTER" spacing="30.0">
+         <children>
+            <!-- Botón para generar puntos aleatorios -->
+            <Button
+                fx:id="buttonRandom"
+                minWidth="200.0"
+                mnemonicParsing="false"
+                onAction="#generarAleatorios"
+                style="-fx-background-color: #000;"
+                text="Generar Puntos Aleatorios"
+                textFill="WHITE" />
+
+            <!-- Botón para cargar un archivo .tsp con puntos -->
+            <Button
+                fx:id="buttonTSP"
+                minWidth="200.0"
+                mnemonicParsing="false"
+                onAction="#generarPorFichero"
+                style="-fx-background-color: #000;"
+                text="Cargar Puntos desde Archivo TSP"
+                textFill="WHITE" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
