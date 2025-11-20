@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Importaciones necesarias para los elementos de interfaz -->
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+
+<!--
+Vista principal donde se gestionan los puntos y se ejecutan los algoritmos.
+Controlador asociado: Controlador.PuntosControlador
+-->
+<BorderPane
+    xmlns="http://javafx.com/javafx/23"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Controlador.PuntosControlador">
+
+   <!-- ==================== CENTRO DE LA VISTA ==================== -->
+   <!--
+   En la parte central se coloca un AnchorPane donde se dibujarán los puntos.
+   Este espacio actúa como “lienzo” para representar visualmente las coordenadas.
+   -->
+   <center>
+      <AnchorPane
+          id="AnchorPane"
+          fx:id="puntosPane"
+          prefHeight="380.0"
+          prefWidth="600.0"
+          style="-fx-background-color: #fff;"
+          maxHeight="1.7976931348623157E308"
+          maxWidth="1.7976931348623157E308" />
+   </center>
+
+   <!-- ==================== MENÚ SUPERIOR ==================== -->
+   <!--
+   En la parte superior se muestra una barra de menús (MenuBar) con tres menús principales:
+   "Navegar", "Generar" y "Algoritmos".
+   Cada opción está enlazada a un método del controlador mediante la propiedad onAction.
+   -->
+   <top>
+      <MenuBar prefHeight="20.0" BorderPane.alignment="CENTER">
+        <menus>
+
+          <!-- ======= MENÚ NAVEGAR ======= -->
+          <Menu mnemonicParsing="false" text="Navegar">
+             <items>
+                <!-- Vuelve a la pantalla anterior -->
+                <MenuItem mnemonicParsing="false" onAction="#atras" text="Atras" />
+                <!-- Cierra la aplicación -->
+                <MenuItem mnemonicParsing="false" onAction="#salir" text="Salir" />
+             </items>
+          </Menu>
+
+          <!-- ======= MENÚ GENERAR ======= -->
+          <Menu mnemonicParsing="false" text="Generar">
+             <items>
+                <!-- Cargar puntos desde un archivo .tsp -->
+                <MenuItem mnemonicParsing="false" onAction="#generarPorFichero" text="Abrir fichero TSP" />
+                <!-- Guardar los puntos actuales en un archivo .tsp -->
+                <MenuItem mnemonicParsing="false" onAction="#guardarFichero" text="Guardar en fichero TSP" />
+                <!-- Generar un conjunto de puntos aleatorios -->
+                <MenuItem mnemonicParsing="false" onAction="#generarAleatorios" text="Aleatorio" />
+             </items>
+          </Menu>
+
+          <!-- ======= MENÚ ALGORITMOS ======= -->
+          <Menu mnemonicParsing="false" text="Algoritmos">
+             <items>
+                <!-- Ejecuta el algoritmo que busca los dos puntos más cercanos -->
+                <MenuItem mnemonicParsing="false" onAction="#encontrarPuntosCercanos" text="Encontrar el mas cercano" />
+                <!-- Compara los tiempos de los algoritmos mediante un gráfico -->
+                <MenuItem mnemonicParsing="false" onAction="#compararAlgoritmosGrafica" text="Comparar en gráfica" />
+                <!-- Compara los resultados mediante una tabla -->
+                <MenuItem mnemonicParsing="false" onAction="#compararAlgoritmosTabla" text="Comparar en tabla" />
+             </items>
+          </Menu>
+
+        </menus>
+      </MenuBar>
+   </top>
+</BorderPane>

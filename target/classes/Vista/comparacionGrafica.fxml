@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Importaciones necesarias de JavaFX -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+Raíz del diseño: BorderPane
+Divide la interfaz en zonas: top, left, center, right y bottom.
+En este caso se usan: top, left y center.
+-->
+<BorderPane
+    prefHeight="400.0" prefWidth="600.0"
+    style="-fx-background-color: #fff;"
+    xmlns="http://javafx.com/javafx/23"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Controlador.Comparacion_Grafica_Controlador">
+
+   <!-- ==================== ZONA IZQUIERDA ==================== -->
+   <!-- Contiene los CheckBox para elegir qué algoritmos mostrar -->
+   <left>
+      <VBox alignment="CENTER_LEFT" spacing="20.0" BorderPane.alignment="CENTER">
+         <children>
+            <!-- Cada CheckBox representa un algoritmo -->
+            <CheckBox fx:id="checkBoxExahustiva" mnemonicParsing="false" 
+                      onAction="#refrescarGrafica" text="Exahustivo" />
+            <CheckBox fx:id="checkBoxPoda" mnemonicParsing="false" 
+                      onAction="#refrescarGrafica" text="Con poda" />
+            <CheckBox fx:id="checkBoxDivide" mnemonicParsing="false" 
+                      onAction="#refrescarGrafica" text="Divide y venceras" />
+            <CheckBox fx:id="checkBoxDivideMejorado" mnemonicParsing="false" 
+                      onAction="#refrescarGrafica" text="Divide y venceras mejorado" />
+         </children>
+
+         <!-- Margen izquierdo para separar los CheckBox del borde -->
+         <BorderPane.margin>
+            <Insets left="30.0" />
+         </BorderPane.margin>
+      </VBox>
+   </left>
+
+   <!-- ==================== ZONA CENTRAL ==================== -->
+   <!-- Contiene el gráfico de líneas comparativo -->
+   <center>
+      <VBox BorderPane.alignment="CENTER">
+         <children>
+            <!-- Gráfico de líneas (LineChart) -->
+            <LineChart fx:id="chartComparacion" title="Tiempos">
+              
+              <!-- Eje X: representa la capacidad o número de puntos -->
+              <xAxis>
+                <NumberAxis label="Capacidad" side="BOTTOM" />
+              </xAxis>
+
+              <!-- Eje Y: representa el tiempo de ejecución en nanosegundos -->
+              <yAxis>
+                <NumberAxis label="Tiempo (ns)" side="LEFT" upperBound="0.0" />
+              </yAxis>
+
+            </LineChart>
+         </children>
+      </VBox>
+   </center>
+
+   <!-- ==================== ZONA SUPERIOR ==================== -->
+   <!-- Contiene el menú de navegación -->
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu text="Navegar">
+            <items>
+              <!-- Vuelve a la pantalla anterior -->
+              <MenuItem text="Atras" onAction="#atras" />
+              <!-- Cierra la aplicación -->
+              <MenuItem text="Salir" onAction="#salir" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+
+</BorderPane>
