@@ -1,7 +1,9 @@
 package amc2;
 
 
+import Modelo.Punto;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class Algoritmos {
@@ -45,7 +47,7 @@ public class Algoritmos {
         Algoritmos.setDistanciaTotal();
     }
 
-    public static ResultadoCamino exhaustivoUnidireccional(ArrayList<Punto> ciudades) {
+    public static ResultadoCamino exhaustivoUnidireccional(List<Punto> ciudades) {
         Algoritmos.setParameters();
         double start = System.nanoTime();
 
@@ -85,7 +87,7 @@ public class Algoritmos {
         return new ResultadoCamino("Exhaustiva Unidireccional", c, Algoritmos.getCalculadas(), (long) ((end - start) / 1e6));
     }
 
-    public static ResultadoCamino podaUnidireccional(ArrayList<Punto> ciudades) {
+    public static ResultadoCamino podaUnidireccional(List<Punto> ciudades) {
         Algoritmos.setParameters();
         double start = System.nanoTime();
 
@@ -127,7 +129,7 @@ public class Algoritmos {
         return new ResultadoCamino("Poda Unidireccional", c, Algoritmos.getCalculadas(), (long) ((end - start) / 1e6));
     }
 
-    public static ResultadoCamino exhaustivoBidireccional(ArrayList<Punto> ciudades) {
+    public static ResultadoCamino exhaustivoBidireccional(List<Punto> ciudades) {
         Algoritmos.setParameters();
         double start = System.nanoTime();
 
@@ -212,7 +214,7 @@ public class Algoritmos {
         return new ResultadoCamino("Exhaustivo Bidirecional", cDer, Algoritmos.getCalculadas(), (long) ((end - start) / 1e6));
     }
 
-    public static ResultadoCamino podaBidireccional(ArrayList<Punto> ciudades) {
+    public static ResultadoCamino podaBidireccional(List<Punto> ciudades) {
         Algoritmos.setParameters();
         double start = System.nanoTime();
 

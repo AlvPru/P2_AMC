@@ -105,8 +105,8 @@ public class Punto implements Comparable<Punto> {
      * @param maxY Valor máximo para la coordenada Y.
      * @return Lista de puntos generados aleatoriamente.
      */
-    public static List<Punto> GenerarPuntosAleatorios(int nPuntos, int maxX, int maxY) {
-        List<Punto> puntos = new ArrayList<>();
+    public static ArrayList<Punto> GenerarPuntosAleatorios(int nPuntos, int maxX, int maxY) {
+        ArrayList<Punto> puntos = new ArrayList<>();
         Random r = new Random(System.nanoTime());
 
         for (int i = 0; i < nPuntos; i++) {

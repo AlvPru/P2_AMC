@@ -4,6 +4,8 @@
  */
 package amc2;
 
+import Modelo.Punto;
+
 /**
  *
  * @author 34646
@@ -22,6 +24,14 @@ public class Par {
 
     public double getDistancia() {
         return p1.distancia(p2);
+    }
+
+    public Punto getP1() {
+        return p1;
+    }
+
+    public Punto getP2() {
+        return p2;
     }
 
 }
