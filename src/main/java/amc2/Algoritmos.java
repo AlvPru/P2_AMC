@@ -80,9 +80,11 @@ public class Algoritmos {
         }
 
         // volvemos al inicio
-        double distanciaVuelta = distancia(ciudadesVisitadas.getLast(), ciudadesVisitadas.getFirst());
+        Punto primero = ciudadesVisitadas.get(0);
+        Punto ultimo = ciudadesVisitadas.get(ciudadesVisitadas.size() - 1);
+        double distanciaVuelta = distancia(ultimo, primero);
         Algoritmos.distanciaTotal += distanciaVuelta;
-        c.addPar(new Par(ciudadesVisitadas.getLast(), ciudadesVisitadas.getFirst(), distanciaVuelta));
+        c.addPar(new Par(ultimo, primero, distanciaVuelta));
 
         double end = System.nanoTime();
         return new ResultadoCamino("Exhaustiva Unidireccional", c, Algoritmos.getCalculadas(), (long) ((end - start) / 1e6));
@@ -122,9 +124,11 @@ public class Algoritmos {
         }
 
         // volvemos al inicio
-        double distanciaVuelta = distancia(ciudadesVisitadas.getLast(), ciudadesVisitadas.getFirst());
-        Algoritmos.distanciaTotal += distanciaVuelta;
-        c.addPar(new Par(ciudadesVisitadas.getLast(), ciudadesVisitadas.getFirst(), distanciaVuelta));
+        Punto primero2 = ciudadesVisitadas.get(0);
+        Punto ultimo2 = ciudadesVisitadas.get(ciudadesVisitadas.size() - 1);
+        double distanciaVuelta2 = distancia(ultimo2, primero2);
+        Algoritmos.distanciaTotal += distanciaVuelta2;
+        c.addPar(new Par(ultimo2, primero2, distanciaVuelta2));
 
         double end = System.nanoTime();
         return new ResultadoCamino("Poda Unidireccional", c, Algoritmos.getCalculadas(), (long) ((end - start) / 1e6));
@@ -202,17 +206,21 @@ public class Algoritmos {
         }
 
         // calculamos la distancia que nos quda por detrás
-        distanciaTotal += distancia(extremoIzq.getLast(), extremoDer.getLast());
+        Punto izqUlt = extremoIzq.get(extremoIzq.size() - 1);
+        Punto derUlt = extremoDer.get(extremoDer.size() - 1);
+        distanciaTotal += distancia(izqUlt, derUlt);
 
-        // MONTAR LA RUTA
-        //ArrayList<Arista> rutaAristas = new ArrayList<>(extremoAristaIzq);
-        Camino c = new Camino();
-        for (int i = cIzq.getSize() - 1; i >= 0; i++) {
-            cDer.addPar(cIzq.getPar(i));
+        // MONTAR LA RUTA (combinando cIzq en orden inverso y cDer en orden)
+        Camino ruta = new Camino();
+        for (int i = cIzq.getSize() - 1; i >= 0; i--) {
+            ruta.addPar(cIzq.getPar(i));
+        }
+        for (int i = 0; i < cDer.getSize(); i++) {
+            ruta.addPar(cDer.getPar(i));
         }
 
         double end = System.nanoTime();
-        return new ResultadoCamino("Exhaustivo Bidirecional", cDer, Algoritmos.getCalculadas(), (long) ((end - start) / 1e6));
+        return new ResultadoCamino("Exhaustivo Bidirecional", ruta, Algoritmos.getCalculadas(), (long) ((end - start) / 1e6));
     }
 
     public static ResultadoCamino podaBidireccional(List<Punto> ciudades) {
@@ -292,17 +300,21 @@ public class Algoritmos {
         }
 
         // calculamos la distancia que nos quda por detrás
-        distanciaTotal += distancia(extremoIzq.getLast(), extremoDer.getLast());
+        Punto izqUlt2 = extremoIzq.get(extremoIzq.size() - 1);
+        Punto derUlt2 = extremoDer.get(extremoDer.size() - 1);
+        distanciaTotal += distancia(izqUlt2, derUlt2);
 
-        // MONTAR LA RUTA
-        //ArrayList<Arista> rutaAristas = new ArrayList<>(extremoAristaIzq);
-        Camino c = new Camino();
-        for (int i = cIzq.getSize() - 1; i >= 0; i++) {
-            cDer.addPar(cIzq.getPar(i));
+        // MONTAR LA RUTA (combinando cIzq en orden inverso y cDer en orden)
+        Camino ruta2 = new Camino();
+        for (int i = cIzq.getSize() - 1; i >= 0; i--) {
+            ruta2.addPar(cIzq.getPar(i));
+        }
+        for (int i = 0; i < cDer.getSize(); i++) {
+            ruta2.addPar(cDer.getPar(i));
         }
 
         double end = System.nanoTime();
-        return new ResultadoCamino("Poda Bidirecional", c, Algoritmos.getCalculadas(), (long) ((end - start) / 1e6));
+        return new ResultadoCamino("Poda Bidirecional", ruta2, Algoritmos.getCalculadas(), (long) ((end - start) / 1e6));
     }
 
 }

@@ -79,10 +79,12 @@ public class Comparacion_Grafica_Controlador implements Initializable{
         chartComparacion.getData().clear();
         
         // Generamos listas de puntos de distintos tamaños para las pruebas
-        List<Punto> lista20 = Punto.GenerarPuntosAleatorios(20);
-        List<Punto> lista50 = Punto.GenerarPuntosAleatorios(50);
-        List<Punto> lista150 = Punto.GenerarPuntosAleatorios(150);
-        List<Punto> lista300 = Punto.GenerarPuntosAleatorios(300);
+        // Números optimizados: suficientemente grandes para registrar tiempos medibles
+        // pero sin ser excesivos en tiempo de ejecución
+        List<Punto> lista100 = Punto.GenerarPuntosAleatorios(100);
+        List<Punto> lista200 = Punto.GenerarPuntosAleatorios(200);
+        List<Punto> lista400 = Punto.GenerarPuntosAleatorios(400);
+        List<Punto> lista800 = Punto.GenerarPuntosAleatorios(800);
 
         // Si el usuario selecciona Exahustiva unidireccional
         if (checkBoxExahustivaUnidireccional.isSelected()) {
@@ -91,10 +93,10 @@ public class Comparacion_Grafica_Controlador implements Initializable{
                 series.setName("Exahustiva unidireccional"); // Nombre de la línea en la gráfica
 
                 // Añadimos los resultados (tiempos) para distintos tamaños de entrada
-                series.getData().add(new XYChart.Data<>(20, Algoritmos.exhaustivoUnidireccional(lista20).getTiempo()));
-                series.getData().add(new XYChart.Data<>(50, Algoritmos.exhaustivoUnidireccional(lista50).getTiempo()));
-                series.getData().add(new XYChart.Data<>(150, Algoritmos.exhaustivoUnidireccional(lista150).getTiempo()));
-                series.getData().add(new XYChart.Data<>(300, Algoritmos.exhaustivoUnidireccional(lista300).getTiempo()));
+                series.getData().add(new XYChart.Data<>(100, Algoritmos.exhaustivoUnidireccional(lista100).getTiempo()));
+                series.getData().add(new XYChart.Data<>(200, Algoritmos.exhaustivoUnidireccional(lista200).getTiempo()));
+                series.getData().add(new XYChart.Data<>(400, Algoritmos.exhaustivoUnidireccional(lista400).getTiempo()));
+                series.getData().add(new XYChart.Data<>(800, Algoritmos.exhaustivoUnidireccional(lista800).getTiempo()));
 
                 // Añadimos la serie al gráfico
                 chartComparacion.getData().add(series);
@@ -109,10 +111,10 @@ public class Comparacion_Grafica_Controlador implements Initializable{
                 XYChart.Series<Integer, Long> series = new XYChart.Series<>();
                 series.setName("exhaustivo Bidireccional");
 
-                series.getData().add(new XYChart.Data<>(20, Algoritmos.exhaustivoBidireccional(lista20).getTiempo()));
-                series.getData().add(new XYChart.Data<>(50, Algoritmos.exhaustivoBidireccional(lista50).getTiempo()));
-                series.getData().add(new XYChart.Data<>(150, Algoritmos.exhaustivoBidireccional(lista150).getTiempo()));
-                series.getData().add(new XYChart.Data<>(300, Algoritmos.exhaustivoBidireccional(lista300).getTiempo()));
+                series.getData().add(new XYChart.Data<>(100, Algoritmos.exhaustivoBidireccional(lista100).getTiempo()));
+                series.getData().add(new XYChart.Data<>(200, Algoritmos.exhaustivoBidireccional(lista200).getTiempo()));
+                series.getData().add(new XYChart.Data<>(400, Algoritmos.exhaustivoBidireccional(lista400).getTiempo()));
+                series.getData().add(new XYChart.Data<>(800, Algoritmos.exhaustivoBidireccional(lista800).getTiempo()));
 
                 chartComparacion.getData().add(series);
             } catch (Exception e) {
@@ -125,10 +127,10 @@ public class Comparacion_Grafica_Controlador implements Initializable{
                 XYChart.Series<Integer, Long> series = new XYChart.Series<>();
                 series.setName("poda Unidireccional");
 
-                series.getData().add(new XYChart.Data<>(20, Algoritmos.podaUnidireccional(lista20).getTiempo()));
-                series.getData().add(new XYChart.Data<>(50, Algoritmos.podaUnidireccional(lista50).getTiempo()));
-                series.getData().add(new XYChart.Data<>(150, Algoritmos.podaUnidireccional(lista150).getTiempo()));
-                series.getData().add(new XYChart.Data<>(300, Algoritmos.podaUnidireccional(lista300).getTiempo()));
+                series.getData().add(new XYChart.Data<>(100, Algoritmos.podaUnidireccional(lista100).getTiempo()));
+                series.getData().add(new XYChart.Data<>(200, Algoritmos.podaUnidireccional(lista200).getTiempo()));
+                series.getData().add(new XYChart.Data<>(400, Algoritmos.podaUnidireccional(lista400).getTiempo()));
+                series.getData().add(new XYChart.Data<>(800, Algoritmos.podaUnidireccional(lista800).getTiempo()));
 
                 chartComparacion.getData().add(series);
             } catch (Exception e) {
@@ -141,10 +143,10 @@ public class Comparacion_Grafica_Controlador implements Initializable{
                 XYChart.Series<Integer, Long> series = new XYChart.Series<>();
                 series.setName("poda Bidireccional");
 
-                series.getData().add(new XYChart.Data<>(20, Algoritmos.podaBidireccional(lista20).getTiempo()));
-                series.getData().add(new XYChart.Data<>(50, Algoritmos.podaBidireccional(lista50).getTiempo()));
-                series.getData().add(new XYChart.Data<>(150, Algoritmos.podaBidireccional(lista150).getTiempo()));
-                series.getData().add(new XYChart.Data<>(300, Algoritmos.podaBidireccional(lista300).getTiempo()));
+                series.getData().add(new XYChart.Data<>(100, Algoritmos.podaBidireccional(lista100).getTiempo()));
+                series.getData().add(new XYChart.Data<>(200, Algoritmos.podaBidireccional(lista200).getTiempo()));
+                series.getData().add(new XYChart.Data<>(400, Algoritmos.podaBidireccional(lista400).getTiempo()));
+                series.getData().add(new XYChart.Data<>(800, Algoritmos.podaBidireccional(lista800).getTiempo()));
 
                 chartComparacion.getData().add(series);
             } catch (Exception e) {
