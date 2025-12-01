@@ -23,7 +23,7 @@ Diseño principal: VBox
 
    <children>
       <!-- ==================== TÍTULO PRINCIPAL ==================== -->
-      <Label text="Encontrar Puntos Más Cercanos">
+      <Label text="Encontrar camino">
          <!-- Fuente más grande para destacar el título -->
          <font>
             <Font size="32.0" />

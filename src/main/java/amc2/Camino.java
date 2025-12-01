@@ -4,6 +4,7 @@
  */
 package amc2;
 
+import Modelo.Par;
 import java.util.ArrayList;
 import java.util.List;
 

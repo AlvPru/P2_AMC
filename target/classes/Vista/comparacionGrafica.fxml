@@ -29,14 +29,14 @@ En este caso se usan: top, left y center.
       <VBox alignment="CENTER_LEFT" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
             <!-- Cada CheckBox representa un algoritmo -->
-            <CheckBox fx:id="checkBoxExahustiva" mnemonicParsing="false" 
-                      onAction="#refrescarGrafica" text="Exahustivo" />
-            <CheckBox fx:id="checkBoxPoda" mnemonicParsing="false" 
-                      onAction="#refrescarGrafica" text="Con poda" />
-            <CheckBox fx:id="checkBoxDivide" mnemonicParsing="false" 
-                      onAction="#refrescarGrafica" text="Divide y venceras" />
-            <CheckBox fx:id="checkBoxDivideMejorado" mnemonicParsing="false" 
-                      onAction="#refrescarGrafica" text="Divide y venceras mejorado" />
+            <CheckBox fx:id="checkBoxExahustivaUnidireccional" mnemonicParsing="false" 
+                      onAction="#refrescarGrafica" text="Exahustivo Unidireccional" />
+            <CheckBox fx:id="checkBoxExahustivaBidireccional" mnemonicParsing="false" 
+                      onAction="#refrescarGrafica" text="ExahustivaBidireccional" />
+            <CheckBox fx:id="checkBoxPodaUnidireccional" mnemonicParsing="false" 
+                      onAction="#refrescarGrafica" text="Poda Unidireccional" />
+            <CheckBox fx:id="checkBoxPodaBidireccional" mnemonicParsing="false" 
+                      onAction="#refrescarGrafica" text="Poda Bidireccional" />
          </children>
 
          <!-- Margen izquierdo para separar los CheckBox del borde -->

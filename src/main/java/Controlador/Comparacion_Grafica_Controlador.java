@@ -41,13 +41,13 @@ public class Comparacion_Grafica_Controlador implements Initializable{
 
     // CheckBoxes que permiten al usuario seleccionar los algoritmos a comparar
     @FXML
-    public CheckBox checkBoxExahustiva;
+    public CheckBox checkBoxExahustivaUnidireccional;
     @FXML
-    public CheckBox checkBoxPoda;
+    public CheckBox checkBoxExahustivaBidireccional;
     @FXML
-    public CheckBox checkBoxDivide;
+    public CheckBox checkBoxPodaUnidireccional;
     @FXML
-    public CheckBox checkBoxDivideMejorado;
+    public CheckBox checkBoxPodaBidireccional;
 
     // Gráfica de líneas donde se mostrarán los resultados de tiempo de ejecución
     @FXML
@@ -79,22 +79,22 @@ public class Comparacion_Grafica_Controlador implements Initializable{
         chartComparacion.getData().clear();
         
         // Generamos listas de puntos de distintos tamaños para las pruebas
-        List<Punto> lista200 = Punto.GenerarPuntosAleatorios(200);
-        List<Punto> lista500 = Punto.GenerarPuntosAleatorios(500);
-        List<Punto> lista1500 = Punto.GenerarPuntosAleatorios(1500);
-        List<Punto> lista3000 = Punto.GenerarPuntosAleatorios(3000);
+        List<Punto> lista20 = Punto.GenerarPuntosAleatorios(20);
+        List<Punto> lista50 = Punto.GenerarPuntosAleatorios(50);
+        List<Punto> lista150 = Punto.GenerarPuntosAleatorios(150);
+        List<Punto> lista300 = Punto.GenerarPuntosAleatorios(300);
 
-        // Si el usuario selecciona el algoritmo exhaustivo unidireccional
-        if (checkBoxExahustiva.isSelected()) {
+        // Si el usuario selecciona Exahustiva unidireccional
+        if (checkBoxExahustivaUnidireccional.isSelected()) {
             try {
                 XYChart.Series<Integer, Long> series = new XYChart.Series<>();
                 series.setName("Exahustiva unidireccional"); // Nombre de la línea en la gráfica
 
                 // Añadimos los resultados (tiempos) para distintos tamaños de entrada
-                series.getData().add(new XYChart.Data<>(200, Algoritmos.exhaustivoUnidireccional(lista200).getTiempo()));
-                series.getData().add(new XYChart.Data<>(500, Algoritmos.exhaustivoUnidireccional(lista500).getTiempo()));
-                series.getData().add(new XYChart.Data<>(1500, Algoritmos.exhaustivoUnidireccional(lista1500).getTiempo()));
-                series.getData().add(new XYChart.Data<>(3000, Algoritmos.exhaustivoUnidireccional(lista3000).getTiempo()));
+                series.getData().add(new XYChart.Data<>(20, Algoritmos.exhaustivoUnidireccional(lista20).getTiempo()));
+                series.getData().add(new XYChart.Data<>(50, Algoritmos.exhaustivoUnidireccional(lista50).getTiempo()));
+                series.getData().add(new XYChart.Data<>(150, Algoritmos.exhaustivoUnidireccional(lista150).getTiempo()));
+                series.getData().add(new XYChart.Data<>(300, Algoritmos.exhaustivoUnidireccional(lista300).getTiempo()));
 
                 // Añadimos la serie al gráfico
                 chartComparacion.getData().add(series);
@@ -103,49 +103,48 @@ public class Comparacion_Grafica_Controlador implements Initializable{
             }
         }
 
-        // Si el usuario selecciona el algoritmo con poda
-        if (checkBoxPoda.isSelected()) {
+        // Si el usuario selecciona exhaustivo birideccional 
+        if (checkBoxExahustivaBidireccional.isSelected()) {
             try {
                 XYChart.Series<Integer, Long> series = new XYChart.Series<>();
-                series.setName("exhaustivoBidireccional");
+                series.setName("exhaustivo Bidireccional");
 
-                series.getData().add(new XYChart.Data<>(200, Algoritmos.exhaustivoBidireccional(lista200).getTiempo()));
-                series.getData().add(new XYChart.Data<>(500, Algoritmos.exhaustivoBidireccional(lista500).getTiempo()));
-                series.getData().add(new XYChart.Data<>(1500, Algoritmos.exhaustivoBidireccional(lista1500).getTiempo()));
-                series.getData().add(new XYChart.Data<>(3000, Algoritmos.exhaustivoBidireccional(lista3000).getTiempo()));
+                series.getData().add(new XYChart.Data<>(20, Algoritmos.exhaustivoBidireccional(lista20).getTiempo()));
+                series.getData().add(new XYChart.Data<>(50, Algoritmos.exhaustivoBidireccional(lista50).getTiempo()));
+                series.getData().add(new XYChart.Data<>(150, Algoritmos.exhaustivoBidireccional(lista150).getTiempo()));
+                series.getData().add(new XYChart.Data<>(300, Algoritmos.exhaustivoBidireccional(lista300).getTiempo()));
 
                 chartComparacion.getData().add(series);
             } catch (Exception e) {
             }
         }
 
-        // Si el usuario selecciona el algoritmo Divide y Vencerás
-        if (checkBoxDivide.isSelected()) {
+        // Si el usuario selecciona poda unicireccional
+        if (checkBoxPodaUnidireccional.isSelected()) {
             try {
                 XYChart.Series<Integer, Long> series = new XYChart.Series<>();
-                series.setName("podaUnidireccional");
+                series.setName("poda Unidireccional");
 
-                series.getData().add(new XYChart.Data<>(200, Algoritmos.podaUnidireccional(lista200).getTiempo()));
-                series.getData().add(new XYChart.Data<>(500, Algoritmos.podaUnidireccional(lista500).getTiempo()));
-                series.getData().add(new XYChart.Data<>(1500, Algoritmos.podaUnidireccional(lista1500).getTiempo()));
-                series.getData().add(new XYChart.Data<>(3000, Algoritmos.podaUnidireccional(lista3000).getTiempo()));
+                series.getData().add(new XYChart.Data<>(20, Algoritmos.podaUnidireccional(lista20).getTiempo()));
+                series.getData().add(new XYChart.Data<>(50, Algoritmos.podaUnidireccional(lista50).getTiempo()));
+                series.getData().add(new XYChart.Data<>(150, Algoritmos.podaUnidireccional(lista150).getTiempo()));
+                series.getData().add(new XYChart.Data<>(300, Algoritmos.podaUnidireccional(lista300).getTiempo()));
 
                 chartComparacion.getData().add(series);
             } catch (Exception e) {
-                e.printStackTrace();
             }
         }
 
-        // Si el usuario selecciona el algoritmo Divide y Vencerás Mejorado
-        if (checkBoxDivideMejorado.isSelected()) {
+        // Si el usuario selecciona pode bidireccional
+        if (checkBoxPodaBidireccional.isSelected()) {
             try {
                 XYChart.Series<Integer, Long> series = new XYChart.Series<>();
-                series.setName("podaBidireccional");
+                series.setName("poda Bidireccional");
 
-                series.getData().add(new XYChart.Data<>(200, Algoritmos.podaBidireccional(lista200).getTiempo()));
-                series.getData().add(new XYChart.Data<>(500, Algoritmos.podaBidireccional(lista500).getTiempo()));
-                series.getData().add(new XYChart.Data<>(1500, Algoritmos.podaBidireccional(lista1500).getTiempo()));
-                series.getData().add(new XYChart.Data<>(3000, Algoritmos.podaBidireccional(lista3000).getTiempo()));
+                series.getData().add(new XYChart.Data<>(20, Algoritmos.podaBidireccional(lista20).getTiempo()));
+                series.getData().add(new XYChart.Data<>(50, Algoritmos.podaBidireccional(lista50).getTiempo()));
+                series.getData().add(new XYChart.Data<>(150, Algoritmos.podaBidireccional(lista150).getTiempo()));
+                series.getData().add(new XYChart.Data<>(300, Algoritmos.podaBidireccional(lista300).getTiempo()));
 
                 chartComparacion.getData().add(series);
             } catch (Exception e) {

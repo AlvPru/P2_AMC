@@ -9,6 +9,8 @@ import Modelo.Algoritmo;
 import Modelo.Par;
 import Modelo.Punto;
 import Modelo.TSP;
+import amc2.Algoritmos;
+import amc2.Camino;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -26,21 +28,18 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 
-
 /**
  * Controlador encargado de manejar la vista donde se muestran los puntos
  * generados o cargados por el usuario.
- * 
- * Permite:
- *  - Generar nuevos puntos aleatorios.
- *  - Cargar o guardar puntos desde/para un archivo TSP.
- *  - Comparar distintos algoritmos (en tabla o gráfico).
- *  - Visualizar los puntos en el plano y destacar el par más cercano.
- * 
+ *
+ * Permite: - Generar nuevos puntos aleatorios. - Cargar o guardar puntos
+ * desde/para un archivo TSP. - Comparar distintos algoritmos (en tabla o
+ * gráfico). - Visualizar los puntos en el plano y destacar el par más cercano.
+ *
  * @author Juan Rafael Reyes
  */
 public class PuntosControlador implements Initializable {
-  
+
     // Panel donde se dibujan los puntos y las líneas en la interfaz
     @FXML
     private AnchorPane puntosPane;
@@ -52,13 +51,15 @@ public class PuntosControlador implements Initializable {
     private static ObservableList<Punto> Puntos = FXCollections.observableList(new ArrayList<>());
 
     // Par de puntos más cercanos encontrado por el algoritmo
-    private Par parCercano;
+    private Camino caminoResultado;
 
     /**
      * Método que se ejecuta automáticamente al inicializar el controlador.
-     * 
+     *
      * Aquí se añade un "listener" a la lista observable para que cada vez que
-     * cambien los puntos (por ejemplo, se generen nuevos), la vista se actualice.
+     * cambien los puntos (por ejemplo, se generen nuevos), la vista se
+     * actualice.
+     *
      * @param url
      * @param rb
      */
@@ -92,7 +93,8 @@ public class PuntosControlador implements Initializable {
     }
 
     /**
-     * Dibuja los puntos en el panel y, si existe, la línea entre los dos puntos más cercanos.
+     * Dibuja los puntos en el panel y, si existe, la línea entre los dos puntos
+     * más cercanos.
      */
     private void representarPuntos() {
         // Limpiamos el panel antes de redibujar
@@ -102,30 +104,26 @@ public class PuntosControlador implements Initializable {
         double escalaX = (Proyecto_P1.WIDTH - 1) / (Dimensions[1] - Dimensions[0]);
         double escalaY = (Proyecto_P1.HEIGHT - 26) / (Dimensions[3] - Dimensions[2]);
 
-        // Si se ha encontrado un par cercano, dibujamos una línea roja entre ellos
-        if (parCercano != null) {
-            var line = new Line(
-                parCercano.getP1().getXEscalado(Dimensions[0], escalaX),
-                parCercano.getP1().getYEscalado(Dimensions[2], escalaY),
-                parCercano.getP2().getXEscalado(Dimensions[0], escalaX),
-                parCercano.getP2().getYEscalado(Dimensions[2], escalaY)
-            );
-            line.setStroke(Color.RED);
-            puntosPane.getChildren().add(line);
+        int numPares = caminoResultado.getSize();
+        for (int i = 0; i < numPares; i++) {
+            Par parActual = caminoResultado.getPar(i);
+            if (caminoResultado != null) {
+                var line = new Line(
+                        parActual.getP1().getXEscalado(Dimensions[0], escalaX),
+                        parActual.getP1().getYEscalado(Dimensions[2], escalaY),
+                        parActual.getP2().getXEscalado(Dimensions[0], escalaX),
+                        parActual.getP2().getYEscalado(Dimensions[2], escalaY)
+                );
+                line.setStroke(Color.RED);
+                puntosPane.getChildren().add(line);
+            }
         }
 
         // Dibuja todos los puntos en el panel
         for (var punto : Puntos) {
             double x = punto.getXEscalado(Dimensions[0], escalaX);
             double y = punto.getYEscalado(Dimensions[2], escalaY);
-
-            // Los puntos del par más cercano se dibujan en rojo, el resto en negro
-            if (parCercano != null && 
-                (punto.equals(parCercano.getP1()) || punto.equals(parCercano.getP2()))) {
-                puntosPane.getChildren().add(new Circle(x, y, 1, Color.RED));
-            } else {
-                puntosPane.getChildren().add(new Circle(x, y, 1, Color.BLACK));
-            }
+            puntosPane.getChildren().add(new Circle(x, y, 1, Color.BLACK));
         }
     }
 
@@ -190,12 +188,13 @@ public class PuntosControlador implements Initializable {
     }
 
     /**
-     * Aplica el algoritmo de búsqueda con poda para encontrar el par más cercano.
+     * Aplica el algoritmo de búsqueda con poda para encontrar el par más
+     * cercano.
      */
     @FXML
     public void encontrarPuntosCercanos() throws IOException {
         List<Punto> puntos = new ArrayList<>(Puntos);
-        parCercano = Algoritmo.BusquedaConPoda(puntos).getPar();
+        caminoResultado = Algoritmos.podaUnidireccional(puntos).getCamino();
     }
 
     /**
@@ -212,5 +211,5 @@ public class PuntosControlador implements Initializable {
     @FXML
     public void salir() {
         System.exit(0);
-    }  
+    }
 }

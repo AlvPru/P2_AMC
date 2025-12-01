@@ -1,6 +1,7 @@
 package amc2;
 
 
+import Modelo.Par;
 import Modelo.Punto;
 import java.util.ArrayList;
 import java.util.List;
