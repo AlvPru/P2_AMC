@@ -1,3 +1,15 @@
+Modelo\TSP.class
+Modelo\Par.class
+Interfaz\Proyecto_P1.class
+Modelo\Punto.class
 amc2\Algoritmos.class
 amc2\ResultadoCamino.class
+Modelo\Resultado.class
+Controlador\Comparacion_Grafica_Controlador.class
+Modelo\Algoritmo.class
+Modelo\TSP_Base.class
+Controlador\InicioControlador.class
 amc2\Camino.class
+Controlador\Comparacion_Tabla_Controlador.class
+Controlador\PuntosControlador.class
+Controlador\PuntosControlador$1.class

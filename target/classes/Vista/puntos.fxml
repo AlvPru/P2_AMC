@@ -67,8 +67,6 @@ Controlador asociado: Controlador.PuntosControlador
           <!-- ======= MENÚ ALGORITMOS ======= -->
           <Menu mnemonicParsing="false" text="Algoritmos">
              <items>
-                <!-- Ejecuta el algoritmo que busca los dos puntos más cercanos -->
-                <MenuItem mnemonicParsing="false" onAction="#encontrarPuntosCercanos" text="Encontrar el mas cercano" />
                 <!-- Compara los tiempos de los algoritmos mediante un gráfico -->
                 <MenuItem mnemonicParsing="false" onAction="#compararAlgoritmosGrafica" text="Comparar en gráfica" />
                 <!-- Compara los resultados mediante una tabla -->
