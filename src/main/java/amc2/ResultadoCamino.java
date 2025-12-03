@@ -24,6 +24,14 @@ public class ResultadoCamino {
         tiempo = 0;
         distancia =0;
     }
+
+    public void setIteraciones(int iteraciones) {
+        this.iteraciones = iteraciones;
+    }
+
+    public void setDistancia(double distancia) {
+        this.distancia = distancia;
+    }
     
     public ResultadoCamino(String nombre) {
         this();

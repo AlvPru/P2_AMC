@@ -63,7 +63,7 @@ public class Comparacion_Tabla_Controlador implements Initializable {
         
         // 2. Mapeo de la Solución (Costo Total de la Ruta)
         // Usamos getCamino().getDistanciaTotal() de la clase ResultadoCamino.
-        columnSolucion.setCellValueFactory(c -> new SimpleObjectProperty(c.getValue().getCamino().getDistanciaTotal()));
+        columnSolucion.setCellValueFactory(c -> new SimpleObjectProperty((int)c.getValue().getCamino().getDistanciaTotal()));
         
         // 3. Mapeo de las Distancias Calculadas (Iteraciones)
         columnCalculadas.setCellValueFactory(c -> new SimpleObjectProperty(c.getValue().getIteraciones()));
