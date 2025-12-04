@@ -19,7 +19,7 @@ public class Algoritmos {
     }
 
     public static double getDistanciaTotal() {
-        return Math.round(distanciaTotal * 100.0) / 100.0;
+        return (double)(Math.round(distanciaTotal) * 100.0)/ 100.0;
     }
 
     public static void setCalculadasToZero() {

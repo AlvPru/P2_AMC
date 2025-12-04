@@ -25,8 +25,8 @@ Controlador asociado: Controlador.PuntosControlador
       <AnchorPane
           id="AnchorPane"
           fx:id="puntosPane"
-          prefHeight="380.0"
-          prefWidth="600.0"
+          prefHeight="680.0"
+          prefWidth="1000.0"
           style="-fx-background-color: #fff;"
           maxHeight="1.7976931348623157E308"
           maxWidth="1.7976931348623157E308" />
@@ -67,8 +67,6 @@ Controlador asociado: Controlador.PuntosControlador
           <!-- ======= MENÚ ALGORITMOS ======= -->
           <Menu mnemonicParsing="false" text="Algoritmos">
              <items>
-                <!-- Ejecuta el algoritmo que busca los dos puntos más cercanos -->
-                <MenuItem mnemonicParsing="false" onAction="#encontrarPuntosCercanos" text="Encontrar el mas cercano" />
                 <!-- Compara los tiempos de los algoritmos mediante un gráfico -->
                 <MenuItem mnemonicParsing="false" onAction="#compararAlgoritmosGrafica" text="Comparar en gráfica" />
                 <!-- Compara los resultados mediante una tabla -->

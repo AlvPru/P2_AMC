@@ -1,15 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Controlador;
 
 import Interfaz.Proyecto_P1;
-import Modelo.Algoritmo;
 import Modelo.Punto;
 import amc2.Algoritmos;
 import amc2.ResultadoCamino;
-import java.awt.font.NumericShaper;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -19,27 +13,23 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.chart.Chart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.CheckBox;
 
-/**
- * Controlador de la vista que muestra la comparación gráfica
- * entre los diferentes algoritmos de búsqueda de puntos más cercanos.
- * 
- * Permite al usuario seleccionar qué algoritmos desea comparar
- * y muestra en una gráfica de líneas el tiempo de ejecución de cada uno
- * según la cantidad de puntos analizados.
- * 
- * @author Juan Rafael Reyes
- */
 public class Comparacion_Grafica_Controlador implements Initializable{
     
- // Lista observable que almacena los puntos generados o utilizados en la comparación.
+    // Constantes UNIFICADAS para las cantidades de puntos
+    private static final int N1 = 100;
+    private static final int N2 = 250;
+    private static final int N3 = 500;
+    private static final int N4 = 800; 
+    
+    // Número de ejecuciones para el cálculo del promedio
+    private static final int REPETICIONES = 5; 
+
     private static ObservableList<Punto> Puntos = FXCollections.observableList(new ArrayList<>());
 
-    // CheckBoxes que permiten al usuario seleccionar los algoritmos a comparar
     @FXML
     public CheckBox checkBoxExahustivaUnidireccional;
     @FXML
@@ -49,135 +39,115 @@ public class Comparacion_Grafica_Controlador implements Initializable{
     @FXML
     public CheckBox checkBoxPodaBidireccional;
 
-    // Gráfica de líneas donde se mostrarán los resultados de tiempo de ejecución
     @FXML
     public LineChart chartComparacion;
 
-    /**
-     * Método que se ejecuta automáticamente al inicializar la vista.
-     * Aquí se llama a la función que genera la gráfica con los algoritmos seleccionados.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         refrescarGrafica();
     }
 
-    /**
-     * Permite recibir una lista de puntos desde otra parte del programa
-     * (por ejemplo, desde una vista anterior).
-     */
     protected static void SetPuntos(List<Punto> puntos) {
         Comparacion_Grafica_Controlador.Puntos.setAll(puntos);
     }
 
     /**
-     * Calcula los tiempos de ejecución de cada algoritmo y los representa gráficamente.
-     * Cada algoritmo se evalúa con distintas cantidades de puntos para comparar su eficiencia.
+     * Función auxiliar que ejecuta un algoritmo varias veces y devuelve el tiempo promedio.
+     * @param puntos La lista de puntos a usar.
+     * @param algoritmo El algoritmo a ejecutar (función lambda que toma una lista y devuelve ResultadoCamino).
+     * @return El tiempo promedio de ejecución en el mismo formato que getTiempo().
      */
+    private long calcularTiempoPromedio(List<Punto> puntos, java.util.function.Function<List<Punto>, ResultadoCamino> algoritmo) {
+        long sumaTiempos = 0;
+        
+        // Ejecuta el algoritmo varias veces
+        for (int i = 0; i < REPETICIONES; i++) {
+            try {
+                // Suma el tiempo de la ejecución actual
+                sumaTiempos += algoritmo.apply(puntos).getTiempo();
+            } catch (Exception e) {
+                // Si falla una ejecución, la ignoramos o manejamos el error según sea necesario
+                return 0; 
+            }
+        }
+        // Devuelve el tiempo promedio
+        return sumaTiempos / REPETICIONES;
+    }
+
     private void calcularTiempos() {
-        // Limpia la gráfica antes de actualizarla
         chartComparacion.getData().clear();
         
-        // Generamos listas de puntos de distintos tamaños para las pruebas
-        // Números optimizados: suficientemente grandes para registrar tiempos medibles
-        // pero sin ser excesivos en tiempo de ejecución
-        List<Punto> lista100 = Punto.GenerarPuntosAleatorios(100);
-        List<Punto> lista200 = Punto.GenerarPuntosAleatorios(200);
-        List<Punto> lista400 = Punto.GenerarPuntosAleatorios(400);
-        List<Punto> lista800 = Punto.GenerarPuntosAleatorios(800);
+        // Generación de listas de puntos (Único conjunto de tamaños)
+        List<Punto> listaN1 = Punto.GenerarPuntosAleatorios(N1);
+        List<Punto> listaN2 = Punto.GenerarPuntosAleatorios(N2);
+        List<Punto> listaN3 = Punto.GenerarPuntosAleatorios(N3);
+        List<Punto> listaN4 = Punto.GenerarPuntosAleatorios(N4);
 
-        // Si el usuario selecciona Exahustiva unidireccional
+        // ====================================================================
+        //  1. Exhaustiva unidireccional
+        // ====================================================================
         if (checkBoxExahustivaUnidireccional.isSelected()) {
-            try {
-                XYChart.Series<Integer, Long> series = new XYChart.Series<>();
-                series.setName("Exahustiva unidireccional"); // Nombre de la línea en la gráfica
-
-                // Añadimos los resultados (tiempos) para distintos tamaños de entrada
-                series.getData().add(new XYChart.Data<>(100, Algoritmos.exhaustivoUnidireccional(lista100).getTiempo()));
-                series.getData().add(new XYChart.Data<>(200, Algoritmos.exhaustivoUnidireccional(lista200).getTiempo()));
-                series.getData().add(new XYChart.Data<>(400, Algoritmos.exhaustivoUnidireccional(lista400).getTiempo()));
-                series.getData().add(new XYChart.Data<>(800, Algoritmos.exhaustivoUnidireccional(lista800).getTiempo()));
-
-                // Añadimos la serie al gráfico
-                chartComparacion.getData().add(series);
-            } catch (Exception e) {
-                // Si ocurre un error, simplemente no interrumpe el programa
-            }
+            XYChart.Series<Integer, Long> series = new XYChart.Series<>();
+            series.setName("Exahustiva unidireccional");
+            series.getData().add(new XYChart.Data<>(N1, calcularTiempoPromedio(listaN1, Algoritmos::exhaustivoUnidireccional)));
+            series.getData().add(new XYChart.Data<>(N2, calcularTiempoPromedio(listaN2, Algoritmos::exhaustivoUnidireccional)));
+            series.getData().add(new XYChart.Data<>(N3, calcularTiempoPromedio(listaN3, Algoritmos::exhaustivoUnidireccional)));
+            series.getData().add(new XYChart.Data<>(N4, calcularTiempoPromedio(listaN4, Algoritmos::exhaustivoUnidireccional)));
+            chartComparacion.getData().add(series);
         }
 
-        // Si el usuario selecciona exhaustivo birideccional 
+        // ====================================================================
+        //  2. Exhaustiva bidireccional
+        // ====================================================================
         if (checkBoxExahustivaBidireccional.isSelected()) {
-            try {
-                XYChart.Series<Integer, Long> series = new XYChart.Series<>();
-                series.setName("exhaustivo Bidireccional");
-
-                series.getData().add(new XYChart.Data<>(100, Algoritmos.exhaustivoBidireccional(lista100).getTiempo()));
-                series.getData().add(new XYChart.Data<>(200, Algoritmos.exhaustivoBidireccional(lista200).getTiempo()));
-                series.getData().add(new XYChart.Data<>(400, Algoritmos.exhaustivoBidireccional(lista400).getTiempo()));
-                series.getData().add(new XYChart.Data<>(800, Algoritmos.exhaustivoBidireccional(lista800).getTiempo()));
-
-                chartComparacion.getData().add(series);
-            } catch (Exception e) {
-            }
+            XYChart.Series<Integer, Long> series = new XYChart.Series<>();
+            series.setName("Exahustiva Bidireccional");
+            series.getData().add(new XYChart.Data<>(N1, calcularTiempoPromedio(listaN1, Algoritmos::exhaustivoBidireccional)));
+            series.getData().add(new XYChart.Data<>(N2, calcularTiempoPromedio(listaN2, Algoritmos::exhaustivoBidireccional)));
+            series.getData().add(new XYChart.Data<>(N3, calcularTiempoPromedio(listaN3, Algoritmos::exhaustivoBidireccional)));
+            series.getData().add(new XYChart.Data<>(N4, calcularTiempoPromedio(listaN4, Algoritmos::exhaustivoBidireccional)));
+            chartComparacion.getData().add(series);
         }
 
-        // Si el usuario selecciona poda unicireccional
+        // ====================================================================
+        //  3. Poda unidireccional
+        // ====================================================================
         if (checkBoxPodaUnidireccional.isSelected()) {
-            try {
-                XYChart.Series<Integer, Long> series = new XYChart.Series<>();
-                series.setName("poda Unidireccional");
-
-                series.getData().add(new XYChart.Data<>(100, Algoritmos.podaUnidireccional(lista100).getTiempo()));
-                series.getData().add(new XYChart.Data<>(200, Algoritmos.podaUnidireccional(lista200).getTiempo()));
-                series.getData().add(new XYChart.Data<>(400, Algoritmos.podaUnidireccional(lista400).getTiempo()));
-                series.getData().add(new XYChart.Data<>(800, Algoritmos.podaUnidireccional(lista800).getTiempo()));
-
-                chartComparacion.getData().add(series);
-            } catch (Exception e) {
-            }
+            XYChart.Series<Integer, Long> series = new XYChart.Series<>();
+            series.setName("Poda Unidireccional");
+            series.getData().add(new XYChart.Data<>(N1, calcularTiempoPromedio(listaN1, Algoritmos::podaUnidireccional)));
+            series.getData().add(new XYChart.Data<>(N2, calcularTiempoPromedio(listaN2, Algoritmos::podaUnidireccional)));
+            series.getData().add(new XYChart.Data<>(N3, calcularTiempoPromedio(listaN3, Algoritmos::podaUnidireccional)));
+            series.getData().add(new XYChart.Data<>(N4, calcularTiempoPromedio(listaN4, Algoritmos::podaUnidireccional)));
+            chartComparacion.getData().add(series);
         }
 
-        // Si el usuario selecciona pode bidireccional
+        // ====================================================================
+        //  4. Poda bidireccional
+        // ====================================================================
         if (checkBoxPodaBidireccional.isSelected()) {
-            try {
-                XYChart.Series<Integer, Long> series = new XYChart.Series<>();
-                series.setName("poda Bidireccional");
-
-                series.getData().add(new XYChart.Data<>(100, Algoritmos.podaBidireccional(lista100).getTiempo()));
-                series.getData().add(new XYChart.Data<>(200, Algoritmos.podaBidireccional(lista200).getTiempo()));
-                series.getData().add(new XYChart.Data<>(400, Algoritmos.podaBidireccional(lista400).getTiempo()));
-                series.getData().add(new XYChart.Data<>(800, Algoritmos.podaBidireccional(lista800).getTiempo()));
-
-                chartComparacion.getData().add(series);
-            } catch (Exception e) {
-            }
+            XYChart.Series<Integer, Long> series = new XYChart.Series<>();
+            series.setName("Poda Bidireccional");
+            series.getData().add(new XYChart.Data<>(N1, calcularTiempoPromedio(listaN1, Algoritmos::podaBidireccional)));
+            series.getData().add(new XYChart.Data<>(N2, calcularTiempoPromedio(listaN2, Algoritmos::podaBidireccional)));
+            series.getData().add(new XYChart.Data<>(N3, calcularTiempoPromedio(listaN3, Algoritmos::podaBidireccional)));
+            series.getData().add(new XYChart.Data<>(N4, calcularTiempoPromedio(listaN4, Algoritmos::podaBidireccional)));
+            chartComparacion.getData().add(series);
         }
     }
 
-    /**
-     * Refresca la gráfica con base en los algoritmos seleccionados.
-     * Se llama al método calcularTiempos() para actualizar los datos.
-     */
     @FXML
     public void refrescarGrafica() {
         calcularTiempos();
     }
 
-    /**
-     * Permite volver a la vista anterior ("puntos.fxml").
-     * Restaura la lista de puntos y cambia la raíz de la escena actual.
-     */
+    // Métodos 'atras()' y 'salir()' (sin cambios)
     @FXML
     public void atras() throws IOException {
-        // Pasamos la lista de puntos al controlador anterior
         PuntosControlador.SetPuntos(Puntos);
-        // Cambiamos la vista
         Proyecto_P1.setRoot("puntos");
     }
 
-    /**
-     * Cierra completamente la aplicación.
-     */
     @FXML
     public void salir() {
         System.exit(0);

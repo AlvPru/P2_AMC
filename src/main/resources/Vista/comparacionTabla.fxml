@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- Importaciones necesarias de JavaFX -->
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
@@ -9,71 +8,43 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!--
-Diseño principal: BorderPane
-Divide la interfaz en zonas (superior, central, etc.).
-Esta vista muestra los resultados de los algoritmos en forma de tabla.
--->
 <BorderPane
-    prefHeight="400.0" prefWidth="600.0"
+    prefHeight="700.0" prefWidth="1000.0"
     style="-fx-background-color: #fff;"
     xmlns="http://javafx.com/javafx/23"
     xmlns:fx="http://javafx.com/fxml/1"
     fx:controller="Controlador.Comparacion_Tabla_Controlador">
 
-   <!-- ==================== ZONA CENTRAL ==================== -->
-   <!-- Contiene una tabla (TableView) con los datos de comparación -->
-   <center>
+    <center>
       <VBox BorderPane.alignment="CENTER">
-         <children>
-            <!--
-            TableView: muestra una lista de resultados obtenidos por cada algoritmo.
-            Cada fila representa la ejecución de un algoritmo concreto.
-            -->
-            <TableView fx:id="tableViewDatos" prefHeight="380.0" prefWidth="600.0">
-              
-              <!-- Definición de las columnas -->
+           <children>
+             <TableView fx:id="tableViewDatos" prefHeight="680.0" prefWidth="1000.0">
               <columns>
-                <!-- Nombre del algoritmo utilizado -->
-                <TableColumn fx:id="columnAlgoritmo" prefWidth="100.0" text="Algoritmo" />
+                <TableColumn fx:id="columnAlgoritmo" prefWidth="150.0" text="Estrategia" />
                 
-                <!-- Primer punto del par más cercano -->
-                <TableColumn fx:id="columnPunto1" prefWidth="135.0" text="Punto 1" />
+                <TableColumn fx:id="columnSolucion" prefWidth="150.0" text="Solución" />
                 
-                <!-- Segundo punto del par más cercano -->
-                <TableColumn fx:id="columnPunto2" prefWidth="135.0" text="Punto 2" />
+                <TableColumn fx:id="columnCalculadas" prefWidth="150.0" text="Calculadas" />
                 
-                <!-- Distancia entre los dos puntos -->
-                <TableColumn fx:id="columnDistancia" prefWidth="75.0" text="Distancia" />
+                <TableColumn fx:id="columnTiempo" prefWidth="150.0" text="Tiempo (µs)" />
                 
-                <!-- Número de iteraciones que el algoritmo ha necesitado -->
-                <TableColumn fx:id="columnIteraciones" prefWidth="75.0" text="Iteraciones" />
-                
-                <!-- Tiempo total de ejecución en milisegundos -->
-                <TableColumn fx:id="columnTiempo" text="Tiempo (ms)" />
-              </columns>
-
+                </columns>
             </TableView>
-         </children>
+           </children>
       </VBox>
-   </center>
+    </center>
 
-   <!-- ==================== ZONA SUPERIOR ==================== -->
-   <!-- Menú de navegación de la vista -->
-   <top>
+    <top>
       <MenuBar BorderPane.alignment="CENTER">
-         <menus>
-            <Menu text="Navegar">
-               <items>
-                  <!-- Vuelve a la pantalla anterior -->
+           <menus>
+             <Menu text="Navegar">
+                <items>
                   <MenuItem text="Atras" onAction="#atras" />
-                  <!-- Cierra la aplicación -->
                   <MenuItem text="Salir" onAction="#salir" />
-               </items>
-            </Menu>
-         </menus>
+                </items>
+             </Menu>
+           </menus>
       </MenuBar>
-   </top>
+    </top>
 
 </BorderPane>
-

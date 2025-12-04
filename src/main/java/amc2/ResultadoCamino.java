@@ -15,12 +15,22 @@ public class ResultadoCamino {
     private Camino camino;
     private int iteraciones;
     private long tiempo;
+    private double distancia;
 
     public ResultadoCamino() {
         nombre = "";
         camino = new Camino();
         iteraciones = 0;
         tiempo = 0;
+        distancia =0;
+    }
+
+    public void setIteraciones(int iteraciones) {
+        this.iteraciones = iteraciones;
+    }
+
+    public void setDistancia(double distancia) {
+        this.distancia = distancia;
     }
     
     public ResultadoCamino(String nombre) {
