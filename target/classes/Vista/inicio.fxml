@@ -14,7 +14,7 @@ Diseño principal: VBox
 -->
 <VBox
     alignment="CENTER"
-    prefHeight="400.0" prefWidth="600.0"
+    prefHeight="700.0" prefWidth="1000.0"
     spacing="50.0"
     style="-fx-background-color: #fff;"
     xmlns="http://javafx.com/javafx/21.0.4"

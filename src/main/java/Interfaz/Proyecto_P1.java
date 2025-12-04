@@ -24,8 +24,8 @@ import javafx.stage.Window;
 public class Proyecto_P1 extends Application {
 
     // Ancho y alto predeterminados de la ventana principal
-    public static double WIDTH = 600;
-    public static double HEIGHT = 400;
+    public static double WIDTH = 1000;
+    public static double HEIGHT = 700;
 
     // Stage principal (ventana de la aplicación)
     private static Stage stage;

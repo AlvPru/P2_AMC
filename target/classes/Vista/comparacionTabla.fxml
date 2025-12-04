@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane
-    prefHeight="400.0" prefWidth="600.0"
+    prefHeight="700.0" prefWidth="1000.0"
     style="-fx-background-color: #fff;"
     xmlns="http://javafx.com/javafx/23"
     xmlns:fx="http://javafx.com/fxml/1"
@@ -18,7 +18,7 @@
     <center>
       <VBox BorderPane.alignment="CENTER">
            <children>
-             <TableView fx:id="tableViewDatos" prefHeight="380.0" prefWidth="600.0">
+             <TableView fx:id="tableViewDatos" prefHeight="680.0" prefWidth="1000.0">
               <columns>
                 <TableColumn fx:id="columnAlgoritmo" prefWidth="150.0" text="Estrategia" />
                 

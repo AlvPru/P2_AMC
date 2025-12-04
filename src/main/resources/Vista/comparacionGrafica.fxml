@@ -17,7 +17,7 @@ Divide la interfaz en zonas: top, left, center, right y bottom.
 En este caso se usan: top, left y center.
 -->
 <BorderPane
-    prefHeight="400.0" prefWidth="600.0"
+    prefHeight="700.0" prefWidth="1000.0"
     style="-fx-background-color: #fff;"
     xmlns="http://javafx.com/javafx/23"
     xmlns:fx="http://javafx.com/fxml/1"
@@ -52,7 +52,7 @@ En este caso se usan: top, left y center.
       <VBox BorderPane.alignment="CENTER">
          <children>
             <!-- Gráfico de líneas (LineChart) -->
-            <LineChart fx:id="chartComparacion" title="Tiempos">
+            <LineChart fx:id="chartComparacion" title="Tiempos" prefHeight="650.0" prefWidth="950.0">
               
               <!-- Eje X: representa la capacidad o número de puntos -->
               <xAxis>
