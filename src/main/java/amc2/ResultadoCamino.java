@@ -6,10 +6,6 @@ package amc2;
 
 import amc2.Camino;
 
-/**
- *
- * @author Daniel
- */
 public class ResultadoCamino {
     private String nombre;
     private Camino camino;
