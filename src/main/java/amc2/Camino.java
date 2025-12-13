@@ -8,10 +8,6 @@ import Modelo.Par;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- *
- * @author Daniel
- */
 public class Camino {
 
     private final List<Par> pares;
